@@ -52,6 +52,8 @@ function createKhata(savedData) {
     var customer = findCustomer(phone);
     if (!customer) return refused("No customer found with this phone number.");
     if (!isWholeRupee(amount)) return refused("The udhaar amount must be a whole number of rupees greater than 0.");
+    var balance = totals(customer).balance;
+    if (balance + amount > customer.limit) return refused("This udhaar would go over the limit of Rs " + customer.limit + ".");
 
     customer.entries.push({ type: "udhaar", amount: amount, date: date });
     return { ok: true };
