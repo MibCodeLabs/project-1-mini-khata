@@ -63,9 +63,21 @@ function createKhata(savedData) {
     return totals(customer).balance;
   }
 
+  function addPayment(phone, amount, date) {
+    var customer = findCustomer(phone);
+    if (!customer) return refused("No customer found with this phone number.");
+    if (!isWholeRupee(amount)) return refused("The payment amount must be a whole number of rupees greater than 0.");
+    var balance = totals(customer).balance;
+    if (amount > balance) return refused("Payment cannot be more than the balance of Rs " + balance + ".");
+
+    customer.entries.push({ type: "payment", amount: amount, date: date });
+    return { ok: true };
+  }
+
   return {
     addCustomer: addCustomer,
     addUdhaar: addUdhaar,
+    addPayment: addPayment,
     getBalance: getBalance
   };
 }
