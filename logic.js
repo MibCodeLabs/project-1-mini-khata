@@ -11,17 +11,32 @@ function createKhata(savedData) {
     return typeof value === "number" && isFinite(value) && Math.floor(value) === value && value > 0;
   }
 
+  function trimmed(value) {
+    return typeof value === "string" ? value.trim() : value;
+  }
+
   function findCustomer(phone) {
+    phone = trimmed(phone);
     for (var i = 0; i < data.customers.length; i++) {
       if (data.customers[i].phone === phone) return data.customers[i];
     }
     return null;
   }
 
+  function totals(customer) {
+    var udhaar = 0;
+    var payment = 0;
+    for (var i = 0; i < customer.entries.length; i++) {
+      if (customer.entries[i].type === "udhaar") udhaar += customer.entries[i].amount;
+      if (customer.entries[i].type === "payment") payment += customer.entries[i].amount;
+    }
+    return { udhaar: udhaar, payment: payment, balance: udhaar - payment };
+  }
+
   function addCustomer(customer) {
     customer = customer || {};
-    var name = typeof customer.name === "string" ? customer.name.trim() : "";
-    var phone = typeof customer.phone === "string" ? customer.phone.trim() : "";
+    var name = trimmed(customer.name) || "";
+    var phone = trimmed(customer.phone) || "";
     var limit = customer.limit;
 
     if (!name) return refused("Please enter the customer's name.");
@@ -33,7 +48,24 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function addUdhaar(phone, amount, date) {
+    var customer = findCustomer(phone);
+    if (!customer) return refused("No customer found with this phone number.");
+    if (!isWholeRupee(amount)) return refused("The udhaar amount must be a whole number of rupees greater than 0.");
+
+    customer.entries.push({ type: "udhaar", amount: amount, date: date });
+    return { ok: true };
+  }
+
+  function getBalance(phone) {
+    var customer = findCustomer(phone);
+    if (!customer) return 0;
+    return totals(customer).balance;
+  }
+
   return {
-    addCustomer: addCustomer
+    addCustomer: addCustomer,
+    addUdhaar: addUdhaar,
+    getBalance: getBalance
   };
 }
