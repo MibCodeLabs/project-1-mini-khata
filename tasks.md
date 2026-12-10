@@ -2,7 +2,7 @@
 
 Write 5 to 8 tasks. Each one needs its rule numbers and a check.
 
-- [ ] Task 1 (R1, R6): Set up `logic.js` with `createKhata(savedData)` and `addCustomer({name,phone,limit})`. Validate trimmed name/phone, limit is a whole rupee > 0, and unique phone (exact match). Refusals return `{ok:false,error}` and change nothing. Check: run `tests.html` — T3 passes; invalid/duplicate customer is refused with a clear error.
+- [x] Task 1 (R1, R6): Set up `logic.js` with `createKhata(savedData)` and `addCustomer({name,phone,limit})`. Validate trimmed name/phone, limit is a whole rupee > 0, and unique phone (exact match). Refusals return `{ok:false,error}` and change nothing. Check: run `tests.html` — T3 passes; invalid/duplicate customer is refused with a clear error.
 - [ ] Task 2 (R2, R3, R6): Implement `addUdhaar(phone,amount,date)` and `getBalance(phone)`. Validate amount is a whole rupee > 0; refuse unknown phone with a clear error. Balance = total udhaar minus total payments for that customer. Check: T1 and T4 pass in `tests.html`.
 - [ ] Task 3 (R3, R5, R6): Implement `addPayment(phone,amount,date)`. Validate amount is a whole rupee > 0; refuse unknown phone or payment greater than balance (equal allowed). No change on refusal. Check: T2 and T7 pass in `tests.html`.
 - [ ] Task 4 (R4, R6): Enforce udhaar limit in `addUdhaar`. Allow udhaar that reaches the limit exactly; refuse udhaar that would go above it with a clear error and no balance change. Check: T5 and T6 pass in `tests.html`.
