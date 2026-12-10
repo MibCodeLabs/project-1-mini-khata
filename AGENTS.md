@@ -24,7 +24,8 @@
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 
 ## My rules (add 3 to 5 of your own)
-Write rules about HOW AI should work, not new features.
--
--
--
+- Before editing, read the file and only change what the current task requires; no unrelated refactors/renames.
+- After completing a task, explain which files changed, what changed, and why. Include any tests performed.
+- Test the affected functionality before declaring a task complete. Never claim a test passed unless you actually ran it.
+- If implementation conflicts with the spec, plan, tasks, or existing tests, stop and explain the conflict. Do not silently choose one.
+- Do not run git commands that create commits, change branches, or push unless I explicitly ask.
