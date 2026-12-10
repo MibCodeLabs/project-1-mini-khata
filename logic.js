@@ -3,6 +3,39 @@
 function createKhata(savedData) {
   var data = { customers: [] };
 
+  restore(savedData);
+
+  function restore(saved) {
+    if (!saved || !Array.isArray(saved.customers)) return;
+
+    for (var i = 0; i < saved.customers.length; i++) {
+      var savedCustomer = saved.customers[i];
+      if (!savedCustomer || typeof savedCustomer !== "object") continue;
+
+      var name = trimmed(savedCustomer.name) || "";
+      var phone = trimmed(savedCustomer.phone) || "";
+      var limit = savedCustomer.limit;
+      if (!name || !phone || !isWholeRupee(limit) || findCustomer(phone)) continue;
+
+      var entries = [];
+      if (Array.isArray(savedCustomer.entries)) {
+        for (var j = 0; j < savedCustomer.entries.length; j++) {
+          var savedEntry = savedCustomer.entries[j];
+          if (!savedEntry || typeof savedEntry !== "object") continue;
+          if (savedEntry.type !== "udhaar" && savedEntry.type !== "payment") continue;
+          if (!isWholeRupee(savedEntry.amount)) continue;
+          entries.push({
+            type: savedEntry.type,
+            amount: savedEntry.amount,
+            date: typeof savedEntry.date === "string" ? savedEntry.date : ""
+          });
+        }
+      }
+
+      data.customers.push({ name: name, phone: phone, limit: limit, entries: entries });
+    }
+  }
+
   function refused(error) {
     return { ok: false, error: error };
   }
@@ -76,10 +109,25 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function getData() {
+    var customers = [];
+    for (var i = 0; i < data.customers.length; i++) {
+      var customer = data.customers[i];
+      var entries = [];
+      for (var j = 0; j < customer.entries.length; j++) {
+        var entry = customer.entries[j];
+        entries.push({ type: entry.type, amount: entry.amount, date: entry.date });
+      }
+      customers.push({ name: customer.name, phone: customer.phone, limit: customer.limit, entries: entries });
+    }
+    return { customers: customers };
+  }
+
   return {
     addCustomer: addCustomer,
     addUdhaar: addUdhaar,
     addPayment: addPayment,
-    getBalance: getBalance
+    getBalance: getBalance,
+    getData: getData
   };
 }
