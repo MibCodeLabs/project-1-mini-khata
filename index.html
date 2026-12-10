@@ -1,8 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Khata</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color: #1f2933;
+      background: #f4f6f8;
+    }
+    header {
+      background: #0f766e;
+      color: #fff;
+      padding: 22px 20px;
+    }
+    header h1 { margin: 0 0 4px; font-size: 26px; }
+    header p { margin: 0; opacity: 0.9; }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d9e2ec;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 18px; }
+    .card.wide { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 10px; font-weight: 600; font-size: 14px; }
+    input, select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px 10px;
+      font: inherit;
+      font-weight: 400;
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid #0f766e; outline-offset: 1px; }
+    select:disabled { background: #eef2f6; color: #7b8794; }
+    button {
+      width: 100%;
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: #0f766e;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #115e59; }
+    .message {
+      max-width: 1000px;
+      margin: 16px auto 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 600;
+    }
+    .message[hidden] { display: none; }
+    .message.ok { background: #e3f9e5; border-color: #8fd19e; color: #1f6b32; }
+    .message.error { background: #fde8e8; border-color: #f5a3a3; color: #9b1c1c; }
+    .summary { margin: 0 0 12px; font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e4e9ef; }
+    th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #52606d; }
+    td.balance { font-weight: 700; }
+    td.balance.owe { color: #b42318; }
+    .muted { color: #7b8794; }
+    footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 24px; color: #7b8794; font-size: 13px; }
+  </style>
+</head>
 <body>
-  <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <header>
+    <h1>Mini Khata</h1>
+    <p>Udhaar and payments for your shop.</p>
+  </header>
+
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+
+  <main>
+    <section class="card">
+      <h2>Add customer</h2>
+      <form id="customer-form" novalidate>
+        <label>Name
+          <input id="customer-name" type="text" autocomplete="name" placeholder="e.g. Ahmed">
+        </label>
+        <label>Phone
+          <input id="customer-phone" type="text" autocomplete="tel" placeholder="e.g. 0300-1234567">
+        </label>
+        <label>Udhaar limit (Rs)
+          <input id="customer-limit" type="number" inputmode="numeric" placeholder="e.g. 5000">
+        </label>
+        <button type="submit">Add customer</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Add udhaar</h2>
+      <form id="udhaar-form" novalidate>
+        <label>Customer
+          <select id="udhaar-phone"></select>
+        </label>
+        <label>Amount (Rs)
+          <input id="udhaar-amount" type="number" inputmode="numeric" placeholder="e.g. 500">
+        </label>
+        <label>Date
+          <input id="udhaar-date" type="date">
+        </label>
+        <button type="submit">Add udhaar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Receive payment</h2>
+      <form id="payment-form" novalidate>
+        <label>Customer
+          <select id="payment-phone"></select>
+        </label>
+        <label>Amount (Rs)
+          <input id="payment-amount" type="number" inputmode="numeric" placeholder="e.g. 300">
+        </label>
+        <label>Date
+          <input id="payment-date" type="date">
+        </label>
+        <button type="submit">Receive payment</button>
+      </form>
+    </section>
+
+    <section class="card wide">
+      <h2>Customers</h2>
+      <p id="summary" class="summary"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Phone</th><th>Limit (Rs)</th><th>Balance (Rs)</th></tr>
+          </thead>
+          <tbody id="customer-rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="muted">No customers yet.</p>
+    </section>
+  </main>
+
+  <footer>Data is saved in this browser only.</footer>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
