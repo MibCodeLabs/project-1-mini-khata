@@ -14,6 +14,7 @@
 - Load the files with normal script tags, not type="module".
 - Do not change test-tool.js, tests.html or the given tests T1 to T8 in tests.js.
 
+
 ## Function names in logic.js (the tests use these names)
 - `createKhata(savedData)` returns an object with the functions below. `savedData` is optional.
 - `addCustomer({ name, phone, limit })`
@@ -24,8 +25,25 @@
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 
 ## My rules (add 3 to 5 of your own)
+
 - Before editing, read the file and only change what the current task requires; no unrelated refactors/renames.
+- For every task involving changes, create a dedicated Git branch; follow "Git Branching Rules".
 - After completing a task, explain which files changed, what changed, and why. Include any tests performed.
 - Test the affected functionality before declaring a task complete. Never claim a test passed unless you actually ran it.
 - If implementation conflicts with the spec, plan, tasks, or existing tests, stop and explain the conflict. Do not silently choose one.
-- Do not run git commands that create commits, change branches, or push unless I explicitly ask.
+
+
+## Git Branching Rules
+- One branch per task: Create a dedicated branch for every independently tracked task. 7 tasks = 7 branches.
+- Naming: Use descriptive names (e.g., task-1-user-auth).
+- Task isolation: Keep each task's commits and changes on its own branch. Never combine independent tasks.
+- Sync before branching: Fetch the latest remote changes and rebase the base branch against its upstream before creating a new branch.
+- Dependent tasks: Branch from the relevant in-progress task branch when dependencies require its unfinished changes (stacked branching).
+- Independent tasks: Branch directly from the latest updated base branch. Never stack independent tasks.
+- Stacked branch management: When a parent task branch changes, rebase dependent branches onto the updated parent. Preserve the dependency chain and avoid introducing unrelated changes.
+- No reuse: Never reuse an existing task branch for a different task.
+- No consolidation: Never merge, squash, or combine task branches unless explicitly instructed.
+- Task mapping: Maintain a clear task-to-branch mapping.
+- Final verification: Ensure every task has its own branch and unrelated tasks remain isolated.
+- The number of task branches must equal the number of independently tracked tasks. Never put multiple independent tasks on a single branch.
+
