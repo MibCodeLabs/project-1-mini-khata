@@ -90,6 +90,28 @@
     }
   }
 
+  function onRemoveCustomer(phone, name) {
+    var result = khata.removeCustomer(phone);
+    if (!result.ok) {
+      showMessage(result.error, "error");
+      return;
+    }
+
+    render();
+    if (save()) showMessage("Customer " + name + " removed.", "ok");
+  }
+
+  function removeButton(phone, name) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "remove-btn";
+    button.textContent = "Remove";
+    button.addEventListener("click", function () {
+      onRemoveCustomer(phone, name);
+    });
+    return button;
+  }
+
   function render() {
     var customers = khata.getData().customers;
     var total = 0;
@@ -108,17 +130,21 @@
       var phoneCell = document.createElement("td");
       var limitCell = document.createElement("td");
       var balanceCell = document.createElement("td");
+      var actionsCell = document.createElement("td");
 
       nameCell.textContent = customer.name;
       phoneCell.textContent = customer.phone;
       limitCell.textContent = money(customer.limit);
       balanceCell.textContent = money(balance);
       balanceCell.className = balance > 0 ? "balance owe" : "balance";
+      actionsCell.className = "actions";
+      actionsCell.appendChild(removeButton(customer.phone, customer.name));
 
       row.appendChild(nameCell);
       row.appendChild(phoneCell);
       row.appendChild(limitCell);
       row.appendChild(balanceCell);
+      row.appendChild(actionsCell);
       customerRowsEl.appendChild(row);
     }
 

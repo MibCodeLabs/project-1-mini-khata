@@ -61,6 +61,14 @@
       cursor: pointer;
     }
     button:hover { background: #115e59; }
+    .remove-btn {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 14px;
+      background: #b42318;
+    }
+    .remove-btn:hover { background: #912018; }
+    td.actions { white-space: nowrap; }
     .message {
       max-width: 1000px;
       margin: 16px auto 0;
@@ -146,7 +154,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Name</th><th>Phone</th><th>Limit (Rs)</th><th>Balance (Rs)</th></tr>
+            <tr><th>Name</th><th>Phone</th><th>Limit (Rs)</th><th>Balance (Rs)</th><th>Actions</th></tr>
           </thead>
           <tbody id="customer-rows"></tbody>
         </table>

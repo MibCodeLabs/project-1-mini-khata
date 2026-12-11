@@ -98,6 +98,22 @@ function createKhata(savedData) {
     return totals(customer).balance;
   }
 
+  function removeCustomer(phone) {
+    var customer = findCustomer(phone);
+    if (!customer) return refused("No customer found with this phone number.");
+
+    var balance = totals(customer).balance;
+    if (balance !== 0) return refused("This customer cannot be removed because the balance is Rs " + balance + ". Only a customer with a zero balance can be removed.");
+
+    for (var i = 0; i < data.customers.length; i++) {
+      if (data.customers[i] === customer) {
+        data.customers.splice(i, 1);
+        break;
+      }
+    }
+    return { ok: true };
+  }
+
   function addPayment(phone, amount, date) {
     var customer = findCustomer(phone);
     if (!customer) return refused("No customer found with this phone number.");
@@ -128,6 +144,7 @@ function createKhata(savedData) {
     addUdhaar: addUdhaar,
     addPayment: addPayment,
     getBalance: getBalance,
+    removeCustomer: removeCustomer,
     getData: getData
   };
 }

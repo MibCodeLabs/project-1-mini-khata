@@ -28,4 +28,18 @@ test("T8 (R3) Two customers have separate balances", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) A customer whose balance is exactly 0 can be removed", () => {
+  const k = shop();
+  k.addUdhaar("0300-1", 1000, "2026-12-01");
+  accepted(k.addPayment("0300-1", 1000, "2026-12-02"));
+  equal(k.getBalance("0300-1"), 0, "Balance before removal");
+  accepted(k.removeCustomer("0300-1"), "Remove paid customer");
+  equal(k.getData().customers.length, 0, "Customer list after removal");
+});
+test("T10 (R8, R6) A customer who still owes cannot be removed and nothing changes", () => {
+  const k = shop();
+  k.addUdhaar("0300-1", 700, "2026-12-01");
+  refused(k.removeCustomer("0300-1"), "Remove customer with balance");
+  equal(k.getBalance("0300-1"), 700, "Balance after refusal");
+  equal(k.getData().customers.length, 1, "Customer list after refusal");
+});
