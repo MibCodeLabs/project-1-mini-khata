@@ -17,6 +17,7 @@ Give a small shop owner in Karachi a simple page that tracks udhaar and payments
 - R5: A payment cannot be more than the balance.
 - R6: If something is refused, nothing changes and the page shows a clear message.
 - R7: The data is still there after refreshing the page.
+- R8: A customer can be removed only when their balance is exactly Rs 0. If the balance is above Rs 0, the removal is refused, nothing changes, and a clear message is shown. Removing a customer also removes that customer's udhaar and payment history.
 
 ## Edge cases
 - R6: If any action is refused, nothing changes and the page shows a clear message.
@@ -27,6 +28,10 @@ Give a small shop owner in Karachi a simple page that tracks udhaar and payments
 - R5: A payment greater than the balance is refused. A payment equal to the balance is accepted.
 - R3: Each customer's balance uses only that customer's udhaar and payments.
 - R7: Customers, udhaar, payments, and balances remain after a refresh.
+- R8: A customer whose balance is exactly 0 can be removed, including a new customer with no entries or a customer whose payments equal their udhaar.
+- R8: A customer whose balance is above 0 cannot be removed; the customer and all entries stay unchanged.
+- R8: Removing a customer deletes that customer's udhaar and payment history; the phone number can then be used for a new customer.
+- R8: Removing a phone number that does not belong to a customer is refused.
 
 ## Not included
 - Login
@@ -35,3 +40,4 @@ Give a small shop owner in Karachi a simple page that tracks udhaar and payments
 
 ## Change log
 - Version 1: first version
+- Version 2: added R8 — remove a customer whose balance is exactly 0.
